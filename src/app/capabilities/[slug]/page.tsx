@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { PageHero } from "@/components/page-hero";
 import { ProjectCard } from "@/components/project-card";
+import { ImageFigure } from "@/components/responsive-image";
 import { capabilities, getCapability } from "@/content/capabilities";
 import { allProjects } from "@/lib/content";
 import type { ProjectCategory } from "@/types/content";
@@ -60,6 +61,12 @@ export default async function CapabilityPage({
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             All capabilities
           </Link>
+
+          <ImageFigure
+            image={capability.image}
+            sizes="(min-width: 1024px) 72rem, 100vw"
+            className="mt-8"
+          />
 
           <div className="mt-10 grid gap-12 lg:grid-cols-[1.4fr_1fr]">
             <div className="space-y-8">

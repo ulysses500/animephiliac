@@ -11,6 +11,7 @@ import { ArchitectureDiagram } from "@/components/architecture-diagram";
 import { Emblem } from "@/components/logo";
 import { ProjectCard } from "@/components/project-card";
 import { ResearchCard } from "@/components/research-card";
+import { ResponsiveImage } from "@/components/responsive-image";
 import { TeamCard } from "@/components/team-card";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -151,7 +152,14 @@ export default function HomePage() {
               const Icon = pillarIcons[index] ?? Cpu;
               return (
                 <Reveal key={capability.slug} delay={index * 90}>
-                  <article className="flex h-full flex-col rounded-card border border-steel/70 bg-ink/60 p-6">
+                  <article className="flex h-full flex-col overflow-hidden rounded-card border border-steel/70 bg-ink/60 p-6">
+                    <div className="relative -mx-6 -mt-6 mb-5 aspect-[16/9] overflow-hidden border-b border-steel/60 bg-ink">
+                      <ResponsiveImage
+                        image={capability.image}
+                        sizes="(min-width: 1024px) 30vw, 100vw"
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
                     <div className="flex h-11 w-11 items-center justify-center rounded-[0.5rem] border border-emerald/30 bg-emerald/10 text-emerald">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </div>

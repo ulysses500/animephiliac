@@ -1,8 +1,11 @@
+import { media, type MediaImage } from "@/content/media";
+
 export type Capability = {
   slug: string;
   name: string;
   kicker: string;
   summary: string;
+  image: MediaImage;
   items: string[];
   detail: string[];
   boundaries: string[];
@@ -15,6 +18,7 @@ export const capabilities: Capability[] = [
     kicker: "Build",
     summary:
       "Tool-using systems, multi-agent workflows and retrieval pipelines — built to be inspected, not just demonstrated.",
+    image: media.aegisCore,
     items: [
       "AI agents and tool-using systems",
       "Multi-agent workflows",
@@ -38,6 +42,7 @@ export const capabilities: Capability[] = [
     kicker: "Secure",
     summary:
       "Threat modelling and defensive testing for systems where generated text can become a real action.",
+    image: media.dataCentre,
     items: [
       "AI application and agent threat modelling",
       "Secure tool and API permissions",
@@ -62,6 +67,7 @@ export const capabilities: Capability[] = [
     kicker: "Apply",
     summary:
       "Early research into monitoring, anomaly detection and decision support for real-world industrial problems.",
+    image: media.roboticLine,
     items: [
       "Industrial monitoring and decision support",
       "Anomaly detection prototypes",

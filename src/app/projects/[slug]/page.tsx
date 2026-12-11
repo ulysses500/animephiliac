@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ImageFigure } from "@/components/responsive-image";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { allProjects, getProject } from "@/lib/content";
 import { categoryLabels, formatDate } from "@/lib/utils";
@@ -59,6 +60,16 @@ export default async function ProjectPage({
           </p>
         </div>
       </header>
+
+      {project.image ? (
+        <div className="container-page pt-10">
+          <ImageFigure
+            image={project.image}
+            sizes="(min-width: 1024px) 72rem, 100vw"
+            priority
+          />
+        </div>
+      ) : null}
 
       <div className="container-page grid gap-12 py-14 lg:grid-cols-[1.6fr_1fr]">
         <div className="space-y-10">

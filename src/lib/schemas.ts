@@ -29,6 +29,15 @@ export const contributorSchema = z.object({
   profileSlug: z.string().optional(),
 });
 
+export const mediaImageSchema = z.object({
+  base: z.string().min(1),
+  alt: z.string().min(1),
+  width: z.number().int().positive(),
+  height: z.number().int().positive(),
+  widths: z.array(z.number().int().positive()).min(1),
+  caption: z.string().optional(),
+});
+
 export const projectSchema = z.object({
   slug: z.string().min(1).regex(/^[a-z0-9-]+$/),
   title: z.string().min(1),
@@ -48,7 +57,7 @@ export const projectSchema = z.object({
   security: z.array(z.string()).optional(),
   demoUrl: z.url().optional(),
   repositoryUrl: z.url().optional(),
-  coverImage: z.string().optional(),
+  image: mediaImageSchema.optional(),
 });
 
 export const researchSchema = z.object({

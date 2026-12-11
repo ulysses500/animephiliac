@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, Cpu, Factory, ShieldCheck } from "lucide-react";
 import { PageHero } from "@/components/page-hero";
+import { ResponsiveImage } from "@/components/responsive-image";
 import { Reveal } from "@/components/ui/reveal";
 import { capabilities } from "@/content/capabilities";
 
@@ -30,8 +31,15 @@ export default function CapabilitiesPage() {
               <Reveal key={capability.slug} delay={index * 90}>
                 <Link
                   href={`/capabilities/${capability.slug}`}
-                  className="group flex h-full flex-col rounded-card border border-steel/70 bg-deepslate/50 p-6 transition-colors hover:border-emerald/50"
+                  className="group flex h-full flex-col overflow-hidden rounded-card border border-steel/70 bg-deepslate/50 p-6 transition-colors hover:border-emerald/50"
                 >
+                  <div className="relative -mx-6 -mt-6 mb-5 aspect-[16/9] overflow-hidden border-b border-steel/60 bg-ink">
+                    <ResponsiveImage
+                      image={capability.image}
+                      sizes="(min-width: 1024px) 30vw, 100vw"
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                    />
+                  </div>
                   <div className="flex h-11 w-11 items-center justify-center rounded-[0.5rem] border border-emerald/30 bg-emerald/10 text-emerald">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </div>

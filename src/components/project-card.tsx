@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { ResponsiveImage } from "@/components/responsive-image";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { categoryLabels, formatDate } from "@/lib/utils";
 import type { Project } from "@/types/content";
@@ -7,6 +8,16 @@ import type { Project } from "@/types/content";
 export function ProjectCard({ project }: { project: Project }) {
   return (
     <article className="group relative flex h-full flex-col rounded-card border border-steel/70 bg-deepslate/60 p-6 transition-colors hover:border-emerald/50 focus-within:ring-2 focus-within:ring-mint/60 focus-within:ring-offset-2 focus-within:ring-offset-ink">
+      {project.image ? (
+        <div className="relative -mx-6 -mt-6 mb-5 aspect-[16/9] overflow-hidden rounded-t-card border-b border-steel/60 bg-ink">
+          <ResponsiveImage
+            image={project.image}
+            sizes="(min-width: 1024px) 32vw, (min-width: 768px) 48vw, 100vw"
+            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+          />
+        </div>
+      ) : null}
+
       <div className="flex items-center justify-between gap-3">
         <span className="font-mono text-[0.63rem] uppercase tracking-[0.16em] text-muted">
           {categoryLabels[project.category]}

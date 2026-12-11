@@ -53,11 +53,20 @@ export const metadata: Metadata = {
     title: `${siteName} — ${siteTagline}`,
     description: siteDescription,
     url: "/",
+    images: [
+      {
+        url: "/images/brand-board-960.webp",
+        width: 960,
+        height: 640,
+        alt: "ANIMEPHILIAC Aegis Core identity board",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${siteName} — ${siteTagline}`,
     description: siteDescription,
+    images: ["/images/brand-board-960.webp"],
   },
   robots: {
     index: true,

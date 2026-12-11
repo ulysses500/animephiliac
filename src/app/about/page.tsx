@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { PageHero } from "@/components/page-hero";
+import { ImageFigure } from "@/components/responsive-image";
 import { Emblem } from "@/components/logo";
+import { SectionHeading } from "@/components/ui/section-heading";
+import { media } from "@/content/media";
 import { buttonClass } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -96,6 +99,41 @@ export default function AboutPage() {
                 </dd>
               </div>
             </dl>
+          </div>
+        </div>
+      </section>
+
+      <section className="section border-t border-steel/50">
+        <div className="container-page">
+          <SectionHeading
+            eyebrow="Identity"
+            title="Aegis Core."
+            description="An engineered enclosure, a small central core and deliberate negative space. The identity is built to stay legible at favicon size and in one colour."
+          />
+          <div className="mt-10 space-y-8">
+            <ImageFigure
+              image={media.brandBoard}
+              sizes="(min-width: 1024px) 72rem, 100vw"
+            />
+            <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:items-center">
+              <div className="space-y-4 text-sm leading-relaxed text-muted sm:text-base">
+                <p>
+                  The board shows the horizontal, stacked and monochrome
+                  lockups, the palette and the typographic direction. Protection,
+                  intelligence and engineering precision are expressed through
+                  geometry rather than a literal shield or padlock.
+                </p>
+                <p>
+                  Concept artwork is a starting point, not a finished master.
+                  The production mark is redrawn as the responsive SVG used in
+                  the site header and footer.
+                </p>
+              </div>
+              <ImageFigure
+                image={media.aegisCore}
+                sizes="(min-width: 1024px) 40rem, 100vw"
+              />
+            </div>
           </div>
         </div>
       </section>

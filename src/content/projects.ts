@@ -1,3 +1,4 @@
+import { media } from "@/content/media";
 import type { Project } from "@/types/content";
 
 /**
@@ -17,6 +18,7 @@ export const projects: Project[] = [
     status: "research",
     featured: true,
     date: "2026-02",
+    image: media.aegisCore,
     contributors: [
       {
         name: "Farzana",
@@ -62,6 +64,7 @@ export const projects: Project[] = [
     status: "research",
     featured: true,
     date: "2026-01",
+    image: media.dataCentre,
     contributors: [
       {
         name: "Farzana",
@@ -106,6 +109,7 @@ export const projects: Project[] = [
     status: "planned",
     featured: true,
     date: "2026-03",
+    image: media.industrialRobot,
     contributors: [
       {
         name: "Farzana",
@@ -149,6 +153,7 @@ export const projects: Project[] = [
     status: "in-progress",
     featured: false,
     date: "2026-02",
+    image: media.engineeringTeam,
     contributors: [
       {
         name: "Farzana",
