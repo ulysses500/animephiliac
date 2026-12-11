@@ -68,6 +68,24 @@ src/lib/          validation, content loading, metadata and utilities
 src/types/        shared content types
 ```
 
+## Run as a service
+
+`run_service.sh` installs dependencies if needed, rebuilds when the source is
+newer than the last build, and starts the production server:
+
+```bash
+./run_service.sh                 # production on 0.0.0.0:3000
+./run_service.sh --port 8080     # custom port
+./run_service.sh --host 127.0.0.1
+./run_service.sh --dev           # development server
+./run_service.sh --build         # force a production rebuild
+```
+
+Environment overrides: `PORT`, `HOST`, `SKIP_INSTALL=1`. It uses whichever
+`node`/`npm` is on `PATH` (Node 24 per `.nvmrc`). Next.js loads `.env.local`
+itself. The script `exec`s the server, so it works well under systemd or a
+process manager.
+
 ## Deployment
 
 1. Set the environment variables from `.env.example` in the host.
