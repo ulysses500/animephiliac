@@ -1,0 +1,3 @@
+
+repo="git@github.com:ulysses500/animephiliac.git"
+github="GIT_SSH_COMMAND='ssh -i /home/.ssh/anime_ubuntu -o IdentitiesOnly=yes' git push origin HEAD"
